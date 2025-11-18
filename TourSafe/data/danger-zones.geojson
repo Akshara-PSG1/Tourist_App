@@ -1,0 +1,150 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "singanallur_range",
+        "name": "Singanallur range (Irugur / Pattanam)",
+        "radiusMeters": 4000,
+        "category": "crime",
+        "description": "Large, fast-growing area including Irugur and Pattanam reported as crime-prone due to policing challenges.",
+        "source": "local-reports"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.02,
+          11.001
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "coimbatore_airport_brindhavan",
+        "name": "Areas near Coimbatore Airport (Brindhavan Nagar / SIHS Colony)",
+        "radiusMeters": 1200,
+        "category": "crime",
+        "description": "Recent gang-rape incident is reported in November 2025, areas where anti-social elements often gather due to lack of thorough patrolling and lighting.",
+        "source": "local-reports"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0435,
+          11.0305
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ukkadam",
+        "name": "Ukkadam",
+        "radiusMeters": 800,
+        "category": "crime",
+        "description": "Ukkadam (South Division) — historically variable crime patterns; included for completeness and monitoring.",
+        "source": "historical-reports"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9625,
+          10.9955
+        ]
+      }
+    },
+    
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "valparai_taluk",
+        "name": "Valparai Taluk (landslide-prone)",
+        "radiusMeters": 18000,
+        "category": "landslide",
+        "description": "Valparai taluk: highly susceptible to landslides due to steep slopes and high rainfall; large-area advisory.",
+        "source": "geological-survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.942,
+          10.3275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pollachi_valparai_ghat",
+        "name": "Pollachi–Valparai Ghat Road (Aliyar to Valparai)",
+        "radiusMeters": 6000,
+        "category": "landslide",
+        "description": "Ghat road with multiple landslip-prone spots identified by geological surveys along the Aliyar–Valparai section.",
+        "source": "gsi-study"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.861,
+          10.481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "idathukarai_sholayar",
+        "name": "Idathukarai (near Sholayar Reservoir)",
+        "radiusMeters": 2000,
+        "category": "landslide",
+        "description": "Area near Sholayar Reservoir where a 2024 landslide highlighted local vulnerability.",
+        "source": "local-reports"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.748,
+          10.31
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "geddai_marappalam",
+        "name": "Geddai and Marappalam (hillside risk locations)",
+        "radiusMeters": 3000,
+        "category": "landslide",
+        "description": "Historic landslide-prone hillside locations with records of past major events.",
+        "source": "historical-reports"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.78,
+          10.36
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kothagiri_mettupalayam_ghat",
+        "name": "Kothagiri–Mettupalayam ghat region",
+        "radiusMeters": 15000,
+        "category": "landslide",
+        "description": "Ghat terrain bordering Nilgiris — vulnerable due to steep slopes; monitor ghat sections for landslide risk.",
+        "source": "geological-survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.88,
+          11.32
+        ]
+      }
+    }
+  ]
+}

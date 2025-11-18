@@ -1,0 +1,26 @@
+[
+  {
+    "id": "sample-1",
+    "title": "Pickpocketing incidents reported near Gandhipuram Market, Coimbatore",
+    "description": "Several tourists reported pickpocketing around Gandhipuram Market last night.",
+    "url": "https://example.com/article1",
+    "publishedAt": "2025-11-18T08:00:00Z",
+    "source": "Local News"
+  },
+  {
+    "id": "sample-2",
+    "title": "Traffic accident on Avinashi Road leads to multiple injuries",
+    "description": "A bus and a motorcycle collided near Avinashi Road, Coimbatore. Emergency services on scene.",
+    "url": "https://example.com/article2",
+    "publishedAt": "2025-11-18T07:30:00Z",
+    "source": "Local News"
+  },
+  {
+    "id": "sample-3",
+    "title": "Scam targeting tourists near Town Hall reported",
+    "description": "Visitors reported being charged excessive fees by unofficial guides around Town Hall, Coimbatore.",
+    "url": "https://example.com/article3",
+    "publishedAt": "2025-11-18T06:50:00Z",
+    "source": "Local News"
+  }
+]
