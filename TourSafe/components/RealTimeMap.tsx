@@ -56,6 +56,7 @@ export default function RealTimeMap() {
   );
   const [alerts, setAlerts] = useState<{ zoneId: string; zoneName: string; at: string }[]>([]);
   const [zones, setZones] = useState<DangerZone[] | null>(null);
+  const [reports, setReports] = useState<any[] | null>(null);
   const [boundary, setBoundary] = useState<any | null>(null);
   const watchIdRef = useRef<number | null>(null);
   const lastAlertRef = useRef<Record<string, number>>({});
@@ -75,6 +76,18 @@ export default function RealTimeMap() {
     iconAnchor: [16, 32],
   });
 
+  const reportIcon = L.divIcon({
+    className: 'ts-report-icon',
+    html: `
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="12" fill="#ef4444" stroke="#b91c1c" stroke-width="0.6" />
+        <text x="12" y="16" font-size="14" text-anchor="middle" fill="white" font-family="Arial" font-weight="800">!</text>
+      </svg>
+    `,
+    iconSize: [48, 48],
+    iconAnchor: [24, 48],
+  });
+
   useEffect(() => {
     if (typeof Notification !== "undefined") setPermission(Notification.permission);
     // fetch danger zones from API
@@ -85,6 +98,15 @@ export default function RealTimeMap() {
         if (json && json.data) setZones(json.data as DangerZone[]);
       } catch (e) {
         console.warn("Failed to fetch danger zones", e);
+      }
+
+      // initial fetch aggregated user reports
+      try {
+        const rr = await fetch('/api/reports');
+        const rj = await rr.json();
+        if (rj && rj.data) setReports(rj.data as any[]);
+      } catch (e) {
+        console.warn('Failed to fetch reports', e);
       }
 
       // fetch Coimbatore boundary from Nominatim (OpenStreetMap)
@@ -100,6 +122,25 @@ export default function RealTimeMap() {
         console.warn("Failed to fetch Coimbatore boundary", e);
       }
     })();
+  }, []);
+
+  // Poll reports periodically so new user reports appear without reload
+  useEffect(() => {
+    let mounted = true;
+    const fetchReports = async () => {
+      try {
+        const rr = await fetch('/api/reports');
+        const rj = await rr.json();
+        if (mounted && rj && rj.data) setReports(rj.data as any[]);
+      } catch (e) {
+        console.warn('Failed to poll reports', e);
+      }
+    };
+    const iv = setInterval(fetchReports, 10000); // every 10s
+    return () => {
+      mounted = false;
+      clearInterval(iv);
+    };
   }, []);
 
   useEffect(() => {
@@ -224,6 +265,19 @@ export default function RealTimeMap() {
 
   const COIMBATORE_BOUNDARY = generateCirclePolygon(cityCenter.lat, cityCenter.lng, 12000, 128);
 
+  // compute bounds (southWest, northEast) from COIMBATORE_BOUNDARY polygon
+  const coimbatoreBounds = (() => {
+    let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+    for (const p of COIMBATORE_BOUNDARY) {
+      const [lat, lng] = p;
+      if (lat < minLat) minLat = lat;
+      if (lat > maxLat) maxLat = lat;
+      if (lng < minLng) minLng = lng;
+      if (lng > maxLng) maxLng = lng;
+    }
+    return [[minLat, minLng], [maxLat, maxLng]] as [[number, number], [number, number]];
+  })();
+
   return (
     <div className="min-h-[600px]">
       <div className="max-w-6xl mx-auto space-y-4">
@@ -243,7 +297,7 @@ export default function RealTimeMap() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="md:col-span-2 bg-white rounded shadow overflow-hidden">
-            <MapContainer center={[cityCenter.lat, cityCenter.lng]} zoom={13} style={{ height: 560, width: "100%" }}>
+            <MapContainer center={[cityCenter.lat, cityCenter.lng]} zoom={13} style={{ height: 560, width: "100%" }} bounds={coimbatoreBounds} maxBounds={coimbatoreBounds} maxBoundsViscosity={0.8}>
               <SetMapRef mapRef={mapRef} />
               <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
 
@@ -263,6 +317,25 @@ export default function RealTimeMap() {
                   <Circle center={[z.center.lat, z.center.lng]} radius={z.radiusMeters} pathOptions={{ color: "#ff4d4f", fillOpacity: 0.07 }} />
                 </React.Fragment>
               ))}
+
+              {/* Render aggregated user reports (only show clusters with count >= 2) */}
+              {(reports || []).filter(r => r.count >= 2).map((r: any, i: number) => {
+                const topType = Object.entries(r.scamTypes || {}).sort((a: any, b: any) => (b[1] as number) - (a[1] as number))[0]?.[0] || 'Scam';
+                return (
+                  <React.Fragment key={`report-${i}`}>
+                    <Marker position={[r.lat, r.lng]} icon={reportIcon}>
+                      <Popup>
+                        <div className="max-w-xs">
+                          <strong>{topType}</strong>
+                          <div className="text-xs text-gray-600">Reports: {r.count}</div>
+                          <div className="text-xs text-gray-600">Last: {new Date(r.lastReported).toLocaleString()}</div>
+                        </div>
+                      </Popup>
+                    </Marker>
+                    <Circle center={[r.lat, r.lng]} radius={100} pathOptions={{ color: '#ef4444', fillOpacity: 0.06 }} />
+                  </React.Fragment>
+                );
+              })}
 
               {/* Render administrative boundary if available */}
               {boundary && boundary.type && (boundary.type === "Polygon" || boundary.type === "MultiPolygon") && (

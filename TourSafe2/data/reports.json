@@ -1,0 +1,50 @@
+[
+  {
+    "id": "mi4g9t15wls3",
+    "name": "Akshara",
+    "email": "22d105@psgitech.ac.in",
+    "scamType": "Restaurant Scam",
+    "description": "2 individuals deliberately placed a dead lizard in food served at the Kovai Biriyani Hotel on VCV Road at Puthiyavan Nagar in Coimbatore",
+    "location": "Kovai Biriyani Hotel",
+    "lat": 11.0802601,
+    "lng": 76.9426889,
+    "date": "2025-11-11",
+    "createdAt": "2025-11-18T10:48:08.249Z"
+  },
+  {
+    "id": "mi4gbs0wrjve",
+    "name": "Aksh",
+    "email": "22d105@psgitech.ac.in",
+    "scamType": "Restaurant Scam",
+    "description": "Food served at the Kovai Biriyani Hotel on VCV Road at Puthiyavan Nagar in Coimbatore, were sold for unfair prices",
+    "location": "Kovai Biriyani Hotel",
+    "lat": 11.0802601,
+    "lng": 76.9426889,
+    "date": "2025-11-12",
+    "createdAt": "2025-11-18T10:49:40.256Z"
+  },
+  {
+    "id": "mi4gfn65izk0",
+    "name": "Aksh",
+    "email": "22d105@psgitech.ac.in",
+    "scamType": "Fake Products",
+    "description": "Duplicate bearings of prominent brands (e.g., SKF), fake electrical wires, and hardware products (e.g., Legrand) were sold",
+    "location": "Katoor",
+    "lat": 11.0081156,
+    "lng": 76.9632956,
+    "date": "2025-11-05",
+    "createdAt": "2025-11-18T10:52:40.589Z"
+  },
+  {
+    "id": "mi4gjcvckp3c",
+    "name": "Akshara",
+    "email": "22d105@psgitech.ac.in",
+    "scamType": "Fake Products",
+    "description": "Duplicate bearings of prominent brands (e.g., SKF) and duplicate elecrtical components were sold",
+    "location": "Katoor",
+    "lat": 11.0081156,
+    "lng": 76.9632956,
+    "date": "2025-11-14",
+    "createdAt": "2025-11-18T10:55:33.864Z"
+  }
+]
